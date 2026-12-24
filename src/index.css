@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-saffron-50: #FFF7EE;
+  --color-saffron-100: #FCE9D2;
+  --color-saffron-500: #C85E12;
+  --color-saffron-600: #A94D0D;
+  --color-saffron-700: #8B3E09;
+
+  --color-tulsi-50: #EFF5F1;
+  --color-tulsi-100: #D7E7DC;
+  --color-tulsi-600: #1E5A38;
+  --color-tulsi-700: #194A2F;
+  --color-tulsi-800: #153B26;
+  --color-tulsi-900: #0F2B1B;
+
+  --color-cream: #FAF6EE;
+  --color-cream-deep: #F3ECDD;
+  --color-sand: #E6DAC4;
+  --color-ink: #1F1913;
+  --color-ink-muted: #544739;
+  --color-ink-soft: #6F6050;
+
+  --font-display: "Fraunces", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #FCE9D2;
+    color: #1F1913;
+  }
+
+  button, a, input, select, textarea {
+    outline-offset: 2px;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C85E12;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly for swipeable carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
